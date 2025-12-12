@@ -47,7 +47,7 @@ matrix.addAxis({
   title: x => x.replace('-latest', ''),
   values: [
     // TODO: X11 is not available. Un-comment when https://github.com/burrunan/gradle-cache-action/issues/48 is resolved
-    // 'ubuntu-latest',
+    'self-hosted',
     'windows-latest',
     'macos-latest'
   ]
@@ -93,7 +93,7 @@ matrix.generateRow({hash: {value: 'same'}});
 // Ensure at least one Windows and at least one Linux job is present (macOS is almost the same as Linux)
 matrix.generateRow({os: 'windows-latest'});
 // TODO: un-comment when xvfb will be possible
-// matrix.generateRow({os: 'ubuntu-latest'});
+matrix.generateRow({os: 'self-hosted'});
 // Ensure there will be at least one job with Java 17
 matrix.generateRow({java_version: "17"});
 // Ensure there will be at least one job with Java 25
