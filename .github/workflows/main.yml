@@ -20,7 +20,7 @@ concurrency:
 jobs:
   matrix_prep:
     name: Matrix Preparation
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     env:
@@ -90,7 +90,7 @@ jobs:
 
   errorprone:
     name: 'Error Prone (JDK 21)'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
     - uses: actions/checkout@v5
     - name: 'Set up JDK 21'
